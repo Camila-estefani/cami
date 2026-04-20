@@ -1,0 +1,46 @@
+<div class="container">
+  <header>
+    <h1>Arquitectura Distribuida AWS</h1>
+    <p class="subtitle">Frontend (EC2-1) → Backend (EC2-2) → Base de Datos (EC2-3)</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="card-header">
+        <h2>Productos desde SQL Server</h2>
+        <button (click)="cargarDatos()" class="btn-refresh">Actualizar</button>
+      </div>
+
+      <div *ngIf="loading" class="loading">
+        <p>Cargando datos desde el backend...</p>
+      </div>
+
+      <div *ngIf="error" class="error">
+        <p>{{ error }}</p>
+      </div>
+
+      <table *ngIf="!loading && !error && productos.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of productos">
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.descripcion }}</td>
+            <td>{{ p.precio | currency:'USD' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!loading && !error && productos.length === 0" class="empty">
+        <p>No hay productos en la base de datos.</p>
+      </div>
+    </div>
+  </main>
+</div>
